@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   //   2. Canonical URLs: canonicals, the sitemap and hreflang links all use
   //      the trailing-slash form, and the deploy configs (vercel.json,
   //      nginx.conf.example) serve /slug/ and redirect bare /slug to it.
+  basePath: "/blog",
   trailingSlash: true,
   output: "export",
   images: {
