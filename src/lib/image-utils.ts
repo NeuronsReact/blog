@@ -110,7 +110,7 @@ export function withBasePath(src: string): string {
     return src;
   }
   if (!PUBLIC_BASE_PATH) {
-    return src:
+    return src;
   }
   if (
     src === PUBLIC_BASE_PATH ||
