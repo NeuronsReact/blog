@@ -1,7 +1,8 @@
 import katexPackage from 'katex/package.json';
+import { withBasePath } from "@/lib/image-utils";
 
 /** Public URL of the vendored KaTeX stylesheet (scripts/copy-vendor-assets.ts). */
-export const KATEX_STYLESHEET_HREF = `/vendor/katex/${katexPackage.version}/katex.min.css`;
+export const KATEX_STYLESHEET_HREF = withBasePath("/vendor/katex/${katexPackage.version}/katex.min.css");
 
 /**
  * KaTeX's stylesheet, rendered by MarkdownRenderer/RstRenderer only when a
