@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const basePath = "/blog";
+
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
@@ -11,7 +13,7 @@ const nextConfig: NextConfig = {
   //   2. Canonical URLs: canonicals, the sitemap and hreflang links all use
   //      the trailing-slash form, and the deploy configs (vercel.json,
   //      nginx.conf.example) serve /slug/ and redirect bare /slug to it.
-  basePath: "/blog",
+  basePath,
   trailingSlash: true,
   output: "export",
   images: {
@@ -31,6 +33,7 @@ const nextConfig: NextConfig = {
     nextImageExportOptimizer_quality: "75",
     nextImageExportOptimizer_storePicturesInWEBP: "true",
     nextImageExportOptimizer_generateAndUseBlurImages: "true",
+    NEXT_PUBLIC_BASE_PATH: basePath,
   },
 };
 
