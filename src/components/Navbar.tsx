@@ -17,6 +17,7 @@ import { splitLocaleFromPath } from '@/lib/urls';
 import { localeStickyHref } from '@/lib/locale-urls';
 import { scrollBehavior } from '@/lib/scroll-utils';
 import { TranslationKey } from '@/i18n/translations';
+import { withBasePath } from "@/lib/image-utils";
 
 interface NavItem {
   name: string;
@@ -190,7 +191,7 @@ export default function Navbar({ seriesList = [], booksList = [] }: NavbarProps)
           {siteConfig.logo?.src ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={siteConfig.logo.src}
+              src={withBasePath(siteConfig.logo.src)}
               alt=""
               className="h-8 w-auto shrink-0"
             />
