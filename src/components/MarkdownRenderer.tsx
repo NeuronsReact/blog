@@ -39,7 +39,7 @@ import { remarkHeadingIds } from '@/lib/text-metrics';
 import ExportedImage from 'next-image-export-optimizer';
 import { PluggableList } from 'unified';
 import type { SlugRegistryEntry } from '@/lib/content/discovery';
-import { shouldBypassImageOptimization } from '@/lib/image-utils';
+import { PUBLIC_BASE_PATH,shouldBypassImageOptimization } from '@/lib/image-utils';
 import { parseFenceMeta } from '@/lib/shiki';
 import { isExternalUrl } from '@/lib/urls';
 
@@ -333,7 +333,7 @@ export default function MarkdownRenderer({ content, latex = false, slug, slugReg
           // box before it loads, as for local slides; the browser corrects
           // the ratio once it arrives.
           // eslint-disable-next-line @next/next/no-img-element
-          return <img src={imageSrc} alt={alt || ''} width={width ? Number(width) : 1600} height={height ? Number(height) : 900} loading="lazy" decoding="async" fetchPriority="low" data-slide={String(slideNumber)} className="block h-auto w-full" />;
+          return <img src={withBasePath(imageSrc)} alt={alt || ''} width={width ? Number(width) : 1600} height={height ? Number(height) : 900} loading="lazy" decoding="async" fetchPriority="low" data-slide={String(slideNumber)} className="block h-auto w-full" />;
         }
         return (
           <ExportedImage
