@@ -1,12 +1,7 @@
 import React from 'react';
 import ExportedImage from 'next-image-export-optimizer';
 import { siteConfig } from '../../site.config';
-import { getCdnImageUrl, shouldBypassImageOptimization } from '@/lib/image-utils';
-import {
-  getCdnImageUrl,
-  PUBLIC_BASE_PATH,
-  shouldBypassImageOptimization,
-} from "@/lib/image-utils";
+import { getCdnImageUrl, PUBLIC_BASE_PATH, shouldBypassImageOptimization } from '@/lib/image-utils';
 
 // Each palette defines a gradient background and text color for light/dark modes
 const palettes = [
