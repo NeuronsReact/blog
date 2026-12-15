@@ -30,11 +30,11 @@ export const siteConfig = {
     // Accepts SVG, PNG, etc. — e.g. "/logo.svg" or "/images/my-logo.png"
     src: "",
     // Path to favicon served from public/ (defaults to /icon.svg)
-    favicon: "/blog/icon.svg",
+    favicon: "/icon.svg",
   },
   description: { en: "Amytis — an elegant open-source framework for building your personal digital garden.", zh: "Amytis — 优雅的开源数字花园框架。" },
   baseUrl: "https://NeuronsReact.github.io/blog", // Replace with your actual domain
-  ogImage: "/blog/og-image.png", // Default OG/social preview image (1200×630 PNG). A default ships in public/ — replace it with your own; a missing site-relative file fails the build
+  ogImage: "/og-image.png", // Default OG/social preview image (1200×630 PNG). A default ships in public/ — replace it with your own; a missing site-relative file fails the build
   // Render a 1200×630 share card (title, series or book, date) for every post, note and book chapter without a cover image of its own; pages with a cover keep sharing it. See docs/ARCHITECTURE.md "Share Cards".
   generateOgImages: true,
   // After each build, report broken internal links, missing images and broken wikilinks in the export. 'error' fails the build on broken links and images; 'off' skips the check. See docs/ARCHITECTURE.md "Build Pipeline".
