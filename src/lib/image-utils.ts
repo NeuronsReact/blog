@@ -99,3 +99,28 @@ export function resolveContentImagePath(src: string, slug?: string): string | nu
   if (!base || !resolved || !resolved.startsWith(`${base}/`)) return null;
   return resolved + suffix;
 }
+
+/**
+ * support custom basePath
+ */
+export const PUBLIC_BASE_PATH = 
+  (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
+export function withBasePath(src: string): string {
+  if (!src || /^[a-z][a-z0-9+.-]*:/i.test(src) || src.startsWith("//")) {
+    return src;
+  }
+  if (!PUBLIC_BASE_PATH) {
+    return src:
+  }
+  if (
+    src === PUBLIC_BASE_PATH ||
+    src.startsWith(`${PUBLIC_BASE_PATH}/`) ||
+    src.startsWith("#")
+  ) {
+    return src;
+  }
+
+  return src.startsWith("/") ? `${PUBLIC_BASE_PATH}${src}` : src;
+}
+
+
