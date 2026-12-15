@@ -18,6 +18,7 @@ import { getAllSeries, getSeriesData } from '@/lib/content/series';
 import { getAllBooks } from '@/lib/content/books';
 import { resolveLocaleValue } from "@/lib/i18n";
 import { ogImageEntry, siteShareImage, siteTwitterHandles, withSiteAlternates } from "@/lib/metadata";
+import { withBasePath } from "@/lib/image-utils";
 import "./globals.css";
 
 const DEFAULT_LOCALE = siteConfig.i18n.defaultLocale;
@@ -67,7 +68,7 @@ const baskerville = localFont({
 // Build icon metadata with explicit MIME type so browsers correctly handle
 // all formats. Without this, .ico files served via the metadata API lack
 // type="image/x-icon" and may be ignored in favour of app/favicon.ico.
-const faviconSrc = siteConfig.logo?.favicon || "/icon.svg";
+const faviconSrc = withBasePath(siteConfig.logo?.favicon || "/icon.svg");
 const ext = faviconSrc.split('.').pop()?.toLowerCase();
 const faviconMeta =
   ext === 'ico' ? [{ url: faviconSrc, type: 'image/x-icon', sizes: 'any' }] :
@@ -83,7 +84,7 @@ export const metadata: Metadata = {
     icon: faviconMeta,
     // iOS home-screen icon (also fetched from this conventional path when a
     // page omits the link).
-    apple: '/apple-touch-icon.png',
+    apple: withBasePath("/apple-touch-icon.png"),
   },
   alternates: withSiteAlternates(),
   openGraph: {
