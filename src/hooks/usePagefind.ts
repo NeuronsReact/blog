@@ -72,7 +72,7 @@ export function toDisplayResult(fragment: PagefindFragment): DisplayResult {
   const indexedType = fragment.filters?.[SEARCH_TYPE_FILTER]?.[0];
   const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '');
   const url = fragment.url;
-  const route - basePath && (url === basePath || url.startsWith(`${basePath}/`))
+  const route = basePath && (url === basePath || url.startsWith(`${basePath}/`))
     ? url.slice(basePath.length) || '/'
     : url;
   
