@@ -42,6 +42,7 @@ import type { SlugRegistryEntry } from '@/lib/content/discovery';
 import { PUBLIC_BASE_PATH,shouldBypassImageOptimization } from '@/lib/image-utils';
 import { parseFenceMeta } from '@/lib/shiki';
 import { isExternalUrl } from '@/lib/urls';
+import { withBasePath } from "@/lib/image-utils";
 
 // Content images take the column width up to ~70vw; a slide spans the same
 // column, so deck slides share the candidate list.
