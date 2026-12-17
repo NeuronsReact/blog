@@ -338,6 +338,7 @@ export default function MarkdownRenderer({ content, latex = false, slug, slugReg
         }
         return (
           <ExportedImage
+            basePath={PUBLIC_BASE_PATH}
             src={imageSrc || ''}
             alt={alt || ''}
             width={width ? Number(width) : 1600}
@@ -384,6 +385,7 @@ export default function MarkdownRenderer({ content, latex = false, slug, slugReg
         const shouldBypassOptimization = shouldBypassImageOptimization(imageSrc);
         return (
           <ExportedImage
+            basePath={PUBLIC_BASE_PATH}
             src={imageSrc || ''}
             alt={alt || ''}
             width={width ? Number(width) : 1200}
