@@ -70,12 +70,18 @@ interface PagefindAPI {
  */
 export function toDisplayResult(fragment: PagefindFragment): DisplayResult {
   const indexedType = fragment.filters?.[SEARCH_TYPE_FILTER]?.[0];
+  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '');
+  const url = fragment.url;
+  const route - basePath && (url === basePath || url.startsWith(`${basePath}/`))
+    ? url.slice(basePath.length) || '/'
+    : url;
+  
   return {
-    url: fragment.url,
+    url: route,
     title: cleanTitle(fragment.meta.title ?? ''),
     excerpt: fragment.excerpt,
-    date: fragment.meta.date || getDateFromUrl(fragment.url),
-    type: indexedType && isResultType(indexedType) ? indexedType : getResultType(fragment.url),
+    date: fragment.meta.date || getDateFromUrl(route),
+    type: indexedType && isResultType(indexedType) ? indexedType : getResultType(route),
   };
 }
 
