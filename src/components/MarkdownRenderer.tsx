@@ -367,7 +367,7 @@ export default function MarkdownRenderer({ content, latex = false, slug, slugReg
         return (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={imageSrc}
+            src={withBasePath(imageSrc)}
             alt={alt || ''}
             width={width}
             height={height}
