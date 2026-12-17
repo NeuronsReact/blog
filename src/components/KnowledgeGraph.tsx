@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import * as d3 from 'd3';
 import { useLanguage } from '@/components/LanguageProvider';
+import { withBasePath } from "@/lib/image-utils";
 
 // Reactive mobile detection via useSyncExternalStore (avoids setState-in-effect lint rule)
 function subscribeToResize(callback: () => void) {
@@ -79,7 +80,7 @@ export default function KnowledgeGraph() {
   const { t, tWith } = useLanguage();
 
   useEffect(() => {
-    fetch('/knowledge-graph.json')
+    fetch(withBasePath('/knowledge-graph.json'))
       .then(res => {
         if (!res.ok) throw new Error('Graph data not found.');
         return res.json();
