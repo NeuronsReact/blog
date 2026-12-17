@@ -10,6 +10,7 @@ import {
   getResultType,
   isResultType,
 } from '@/lib/search-utils';
+import { withBasePath } from "@/lib/image-utils";
 
 /** A Pagefind hit mapped for display in the search modal. */
 export interface DisplayResult {
@@ -91,7 +92,7 @@ export function countTypes(search: PagefindSearch): TypeCounts {
 }
 
 const runtimeImport = new Function('path', 'return import(path)') as (p: string) => Promise<PagefindAPI>;
-let importPagefind: () => Promise<PagefindAPI> = () => runtimeImport('/pagefind/pagefind.js');
+let importPagefind: () => Promise<PagefindAPI> = () => runtimeImport(withBasePath('/pagefind/pagefind.js'));
 
 let pagefindModule: PagefindAPI | null = null;
 let initializedLang: string | null = null;
@@ -150,7 +151,7 @@ async function loadPagefind(): Promise<PagefindAPI | null> {
 
 /** Test seam: swap the runtime import and reset the module-level cache. */
 export function __resetPagefindForTests(importer?: () => Promise<PagefindAPI>): void {
-  importPagefind = importer ?? (() => runtimeImport('/pagefind/pagefind.js'));
+  importPagefind = importer ?? (() => runtimeImport(withBasePath('/pagefind/pagefind.js')));
   pagefindModule = null;
   initializedLang = null;
   inflight = null;
