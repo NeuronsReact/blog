@@ -4,7 +4,7 @@ import MetaLabel from './ui/MetaLabel';
 import { getAuthorSlug } from '@/lib/content/authors';
 import { siteConfig } from '../../site.config';
 import { getTranslator } from '@/lib/i18n';
-import { shouldBypassImageOptimization } from '@/lib/image-utils';
+import { PUBLIC_BASE_PATH, shouldBypassImageOptimization } from '@/lib/image-utils';
 
 const isDev = process.env.NODE_ENV === 'development';
 const isExternal = (src: string) => src.startsWith('http') || src.startsWith('//');
@@ -32,6 +32,7 @@ export default function AuthorCard({ authors, locale }: { authors: string[]; loc
             <div className="flex items-start gap-4 flex-1 min-w-0">
               {profile?.avatar ? (
                 <ExportedImage
+                  basePath={PUBLIC_BASE_PATH}
                   src={profile.avatar}
                   alt={author}
                   width={56}
@@ -72,6 +73,7 @@ export default function AuthorCard({ authors, locale }: { authors: string[]; loc
                   return (
                     <figure key={index} className="flex flex-col items-center gap-1.5">
                       <ExportedImage
+                        basePath={PUBLIC_BASE_PATH}
                         src={item.image}
                         alt={item.description}
                         width={72}
